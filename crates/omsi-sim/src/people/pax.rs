@@ -130,6 +130,8 @@ pub struct Pax {
     pub shunned_open: bool,
     /// Prevent immediate re-boarding of the vehicle just left.
     pub transfer_from: Option<BusId>,
+    /// The corner of a standing bus they walk to on their way round it.
+    pub round: Option<(BusId, DVec2)>,
     /// Bound connections for the lifetime of this passenger.
     pub transfer_count: u8,
     /// Walking to a door from outside (+0x5d0): keep 0.5 m off the bus side
@@ -301,6 +303,7 @@ impl Pax {
             shunned: None,
             shunned_open: false,
             transfer_from: None,
+            round: None,
             transfer_count: 0,
             clamp: false,
             clamp_open: false,

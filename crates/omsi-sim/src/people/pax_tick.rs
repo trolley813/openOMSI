@@ -403,7 +403,8 @@ impl PeopleSim {
         let corner = bn_t
             .filter(|_| p0.clamp && target_bus)
             .and_then(|bn| corner_before_door(&p0, bn));
-        if let Some(at) = corner {
+        let round = self.round_a_bus(i, target, buses);
+        if let Some(at) = corner.or(round) {
             (target.x, target.y) = at.into();
         } else if p0.clamp && target_bus {
             if let Some(bn) = bn_t {
@@ -493,7 +494,7 @@ impl PeopleSim {
                     }
                 }
             }
-            1 if corner.is_none() => {
+            1 if corner.is_none() && round.is_none() => {
                 if dist <= row.map_or(0.7, |_| 0.15) && p0.short {
                     st = 2;
                 } else if dist <= 0.1 {
